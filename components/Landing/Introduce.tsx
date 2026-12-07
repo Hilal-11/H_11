@@ -1,7 +1,6 @@
 "use client"
 import React from 'react'
 import { StripedPattern } from '../magicui/striped-pattern'
-import { ContainerTextFlip } from '../ui/container-text-flip';
 import { ABOUT_MYSELF , SOCIAL_LINKS ,  INTRODUCE , GITHHUB_REPOSITORIES } from '@/config/GeneralConfigH_11'
 import Image from 'next/image'
 import { MdStars } from 'react-icons/md'
@@ -48,9 +47,6 @@ function Introduce() {
                <h1 className={`font-sans text-4xl font-bold tracking-tight ${TONE.title}`}>HILAL H_11</h1>
                <p className={`pr-5 lg:pr-40 text-[13px] lg:text-[15px] leading-relaxed font-medium font-sans pt-3 ${TONE.body}`}>I’m a Software Engineer and Senior Frontend Developer with a strong focus on building scalable, production-ready web and mobile applications. I specialize in modern frontend technologies, design systems, and performance-driven UI engineering.</p>
                <p className={`pr-5 lg:pr-40 pt-4 text-[13px] lg:text-[14px] leading-relaxed font-sans ${TONE.support}`}>Currently, I’m open to freelance and remote opportunities where I can collaborate with teams to build meaningful, high-impact products.</p>
-               <div className='mt-4'>
-                <ContainerTextFlip />
-               </div>
                <div className='w-full h-full grid grid-cols-1 lg:grid-cols-2 md:grid-cols-2 pt-6'>
                 {INTRODUCE.map(({ option, Icon, link, resume }, index) => {
                   // Headline role and anything clickable reads as body text; contact details step back.
