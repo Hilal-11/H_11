@@ -3,6 +3,7 @@ import React from 'react'
 import Image from "next/image";
 import Link from "next/link";
 import { HiOutlineExternalLink, HiOutlineArrowRight, HiOutlineDocumentText } from "react-icons/hi";
+import { btnPrimary } from "@/lib/button-styles";
 import { cn } from "@/lib/utils";
 
 const components = [
@@ -160,17 +161,7 @@ function Components() {
       <div className="absolute bottom-0 w-full flex justify-center">
         <Link
           href="/docs"
-          className={cn(
-            "flex gap-2 items-center justify-center relative bottom-2",
-            "font-sans font-medium text-sm px-8 py-2.5 rounded-lg",
-            "border-t-[2px] border-l-[2px] border-r-[2px] border-neutral-950 dark:border-neutral-700",
-            "bg-gradient-to-b from-neutral-700 to-neutral-900 dark:from-neutral-800 dark:to-neutral-950",
-            "text-neutral-100",
-            "shadow-[0_1px_2px_rgba(0,0,0,0.3),0_4px_8px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.08)]",
-            "hover:shadow-[0_4px_16px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.1)]",
-            "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
-            "transition-all duration-200"
-          )}
+          className={cn(btnPrimary, "relative bottom-2 px-6")}
         >
           Explore All Components
           <HiOutlineExternalLink className="w-3.5 h-3.5" />

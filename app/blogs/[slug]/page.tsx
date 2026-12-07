@@ -31,11 +31,12 @@ export default async function PostPage({ params }: Params) {
   const title = study?.title ?? post.title
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pt-28 pb-24 font-sans md:px-6">
+    <div className="w-full bg-neutral-50 px-2 dark:bg-neutral-950">
+    <main className="mx-auto w-full max-w-7xl border-x border-neutral-300 px-4 pt-28 pb-24 font-sans md:px-6 dark:border-neutral-800">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,760px)_200px] lg:justify-between">
         <article className="min-w-0">
           <Link
-            href="/products"
+            href="/blogs"
             className="text-[13px] text-neutral-500 transition-colors hover:text-neutral-900 dark:hover:text-neutral-100"
           >
             ← Back
@@ -92,5 +93,6 @@ export default async function PostPage({ params }: Params) {
         )}
       </div>
     </main>
+    </div>
   )
 }
