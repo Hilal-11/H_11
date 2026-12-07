@@ -37,7 +37,7 @@ interface IHeader {
 export const HEADER:IHeader[] = [
     {
       id: 1,
-      navItem: "Build",
+      navItem: "Products",
       navLink: "/products"
     },
     {
@@ -51,9 +51,9 @@ export const HEADER:IHeader[] = [
         navLink: "/templates",
     },
     {
-        id: 8,
-        navItem: "Custom Work",
-        navLink: "/custom-work",
+        id: 5,
+        navItem: "Blogs",
+        navLink: "/blogs",
     },
     {
         id: 9,
@@ -136,9 +136,9 @@ export const INTRODUCE:IntroduceItem[] = [
 
     },
     {
-        option: "Available for Remote Work @custom-work",
+        option: "Available for Remote Work @contact",
         Icon: MdWorkOutline,
-        link: "/custom-work"
+        link: "/contact"
     },
 
     {
@@ -167,7 +167,7 @@ export const INTRODUCE:IntroduceItem[] = [
     },
     {
         option: 'Download Resume',
-        resume: "resume.pdf",
+        resume: "Hilal.pdf",
         Icon: FiDownload
     },
 
@@ -7745,10 +7745,17 @@ import {
   SiDocker, SiKubernetes, SiLinux, SiAmazon, SiGithub, SiVercel,
   SiGithubactions, SiNginx,
   SiNumpy, SiOpenai, SiJupyter, SiPowers,
+  SiZod, SiClerk, SiDrizzle, SiAnthropic, SiLangchain,
+  SiGreensock, SiReacthookform, SiReactrouter, SiSass, SiStorybook, SiAdobeillustrator,
+  SiNestjs, SiHono, SiTrpc, SiMysql, SiSqlite, SiMongoose, SiUpstash, SiCloudinary, SiResend,
+  SiBun, SiPnpm, SiTurborepo, SiCloudflare, SiGooglecloud, SiNetlify, SiSentry, SiPostman, SiGit,
+  SiJest, SiVitest, SiTestinglibrary, SiCypress,
+  SiPandas, SiScikitlearn, SiHuggingface, SiOllama, SiFastapi,
 } from "react-icons/si";
 import {
-  TbDatabase, TbCube, TbShieldCheck, TbBox, TbWind, TbBolt, TbDroplet,
-  TbUserShield, TbKey, TbInfinity, TbBinaryTree, TbSparkles, TbRobot, TbLink,
+  TbDatabase, TbCube, TbBox, TbWind, TbBolt,
+  TbKey, TbInfinity, TbBinaryTree, TbSparkles,
+  TbApi, TbWebhook, TbAccessible, TbGauge, TbLayoutGrid,
 } from "react-icons/tb";
 import { PiMicrosoftExcelLogoFill } from "react-icons/pi";
 
@@ -7774,6 +7781,8 @@ export const TECH_STACK: TechItem[] = [
   { id: "35", icon: SiFigma, tech_name: "Figma", category: "design" },
   { id: "40", icon: SiAdobephotoshop, tech_name: "Photoshop", category: "design" },
   { id: "41", icon: TbCube, tech_name: "Spline", category: "design" },
+  { id: "64", icon: SiAdobeillustrator, tech_name: "Illustrator", category: "design" },
+  { id: "65", icon: TbLayoutGrid, tech_name: "Design Systems", category: "design" },
 
   // Frontend
   { id: "6", icon: SiReact, tech_name: "React.js", category: "frontend" },
@@ -7784,10 +7793,17 @@ export const TECH_STACK: TechItem[] = [
   { id: "11", icon: SiRedux, tech_name: "Redux Toolkit", category: "frontend" },
   { id: "22", icon: SiThreedotjs, tech_name: "Three.js", category: "frontend" },
   { id: "42", icon: SiRadixui, tech_name: "Radix UI", category: "frontend" },
-  { id: "43", icon: TbShieldCheck, tech_name: "Zod", category: "frontend" },
+  { id: "43", icon: SiZod, tech_name: "Zod", category: "frontend" },
   { id: "44", icon: TbBox, tech_name: "Zustand", category: "frontend" },
   { id: "45", icon: SiReactquery, tech_name: "TanStack Query", category: "frontend" },
   { id: "46", icon: SiVite, tech_name: "Vite", category: "frontend" },
+  { id: "66", icon: SiGreensock, tech_name: "GSAP", category: "frontend" },
+  { id: "67", icon: SiReacthookform, tech_name: "React Hook Form", category: "frontend" },
+  { id: "68", icon: SiReactrouter, tech_name: "React Router", category: "frontend" },
+  { id: "69", icon: SiSass, tech_name: "Sass", category: "frontend" },
+  { id: "70", icon: SiStorybook, tech_name: "Storybook", category: "frontend" },
+  { id: "71", icon: TbAccessible, tech_name: "Accessibility (WCAG)", category: "frontend" },
+  { id: "72", icon: TbGauge, tech_name: "Web Performance", category: "frontend" },
 
   // Mobile
   { id: "24", icon: SiReact, tech_name: "React Native", category: "mobile" },
@@ -7810,11 +7826,23 @@ export const TECH_STACK: TechItem[] = [
   { id: "23", icon: SiFirebase, tech_name: "Firebase", category: "backend" },
   { id: "49", icon: SiSupabase, tech_name: "Supabase", category: "backend" },
   { id: "50", icon: SiPrisma, tech_name: "Prisma", category: "backend" },
-  { id: "51", icon: TbDroplet, tech_name: "Drizzle ORM", category: "backend" },
+  { id: "51", icon: SiDrizzle, tech_name: "Drizzle ORM", category: "backend" },
   { id: "52", icon: SiGraphql, tech_name: "GraphQL", category: "backend" },
   { id: "53", icon: SiStripe, tech_name: "Stripe", category: "backend" },
-  { id: "54", icon: TbUserShield, tech_name: "Clerk", category: "backend" },
+  { id: "54", icon: SiClerk, tech_name: "Clerk", category: "backend" },
   { id: "55", icon: TbKey, tech_name: "JWT", category: "backend" },
+  { id: "73", icon: SiNestjs, tech_name: "NestJS", category: "backend" },
+  { id: "74", icon: SiHono, tech_name: "Hono", category: "backend" },
+  { id: "75", icon: SiTrpc, tech_name: "tRPC", category: "backend" },
+  { id: "76", icon: SiFastapi, tech_name: "FastAPI", category: "backend" },
+  { id: "77", icon: TbApi, tech_name: "REST APIs", category: "backend" },
+  { id: "78", icon: TbWebhook, tech_name: "Webhooks", category: "backend" },
+  { id: "79", icon: SiMysql, tech_name: "MySQL", category: "backend" },
+  { id: "80", icon: SiSqlite, tech_name: "SQLite", category: "backend" },
+  { id: "81", icon: SiMongoose, tech_name: "Mongoose", category: "backend" },
+  { id: "82", icon: SiUpstash, tech_name: "Upstash", category: "backend" },
+  { id: "83", icon: SiCloudinary, tech_name: "Cloudinary", category: "backend" },
+  { id: "84", icon: SiResend, tech_name: "Resend", category: "backend" },
 
   // DevOps & Cloud
   { id: "12", icon: SiDocker, tech_name: "Docker", category: "devops" },
@@ -7826,16 +7854,36 @@ export const TECH_STACK: TechItem[] = [
   { id: "56", icon: SiVercel, tech_name: "Vercel", category: "devops" },
   { id: "57", icon: SiGithubactions, tech_name: "GitHub Actions", category: "devops" },
   { id: "58", icon: SiNginx, tech_name: "Nginx", category: "devops" },
+  { id: "85", icon: SiGit, tech_name: "Git", category: "devops" },
+  { id: "86", icon: SiCloudflare, tech_name: "Cloudflare", category: "devops" },
+  { id: "87", icon: SiGooglecloud, tech_name: "Google Cloud", category: "devops" },
+  { id: "88", icon: SiNetlify, tech_name: "Netlify", category: "devops" },
+  { id: "89", icon: SiSentry, tech_name: "Sentry", category: "devops" },
+  { id: "90", icon: SiBun, tech_name: "Bun", category: "devops" },
+  { id: "91", icon: SiPnpm, tech_name: "pnpm", category: "devops" },
+  { id: "92", icon: SiTurborepo, tech_name: "Turborepo", category: "devops" },
+  { id: "93", icon: SiPostman, tech_name: "Postman", category: "devops" },
+
+  // Testing
+  { id: "94", icon: SiVitest, tech_name: "Vitest", category: "testing" },
+  { id: "95", icon: SiJest, tech_name: "Jest", category: "testing" },
+  { id: "96", icon: SiTestinglibrary, tech_name: "Testing Library", category: "testing" },
+  { id: "97", icon: SiCypress, tech_name: "Cypress", category: "testing" },
 
   // Data, AI & DSA
   { id: "30", icon: TbBinaryTree, tech_name: "Data Structures & Algorithms", category: "data" },
   { id: "31", icon: TbSparkles, tech_name: "GenAI", category: "data" },
-  { id: "32", icon: SiNumpy, tech_name: "NumPy · Pandas · Plotly · Chart.js", category: "data" },
-  { id: "59", icon: TbRobot, tech_name: "Anthropic Claude API", category: "data" },
+  { id: "32", icon: SiNumpy, tech_name: "NumPy · Plotly · Chart.js", category: "data" },
+  { id: "59", icon: SiAnthropic, tech_name: "Anthropic Claude API", category: "data" },
   { id: "60", icon: SiOpenai, tech_name: "OpenAI API", category: "data" },
-  { id: "61", icon: TbLink, tech_name: "LangChain", category: "data" },
+  { id: "61", icon: SiLangchain, tech_name: "LangChain", category: "data" },
   { id: "62", icon: SiJupyter, tech_name: "Jupyter Notebook", category: "data" },
   { id: "63", icon: PiMicrosoftExcelLogoFill, tech_name: "Power BI / Excel", category: "data" },
+  { id: "98", icon: SiPandas, tech_name: "Pandas", category: "data" },
+  { id: "99", icon: SiScikitlearn, tech_name: "scikit-learn", category: "data" },
+  { id: "100", icon: SiHuggingface, tech_name: "Hugging Face", category: "data" },
+  { id: "101", icon: SiOllama, tech_name: "Ollama", category: "data" },
+  { id: "102", icon: TbSparkles, tech_name: "RAG Pipelines", category: "data" },
 ];
 
 // Experiance data config
@@ -7909,7 +7957,7 @@ export const ABOUT_CLIENT_WORK = [
 // Products page (/products) — bio + blogs & case studies
 export type PostKind = "Blog" | "Case study";
 export interface IPost {
-    slug: string,          // used for /products/[slug]
+    slug: string,          // used for /blogs/[slug]
     title: string,
     kind: PostKind,
     date: string,          // ISO date (YYYY-MM-DD) — displayed as "Month YYYY"
@@ -7929,6 +7977,9 @@ export const POSTS: IPost[] = [
     // Case studies — shown as the underlined two-column list
     { slug: "lokalhost_ui", title: "Lokalhostui case-study", kind: "Case study", date: "2025-08-01" , image: "/case-studies/lokalhost-case-study/landing-hero.png" },
     { slug: "snaplnk", title: "Snaplnk case-study", kind: "Case study", date: "2026-03-10" , image: "/case-studies/snaplnk-case-study/landing-hero.png" },
+    { slug: "sloplessui", title: "SloplessUI case-study", kind: "Case study", date: "2026-11-29", image: "/projects/sloplessui/landing.png" },
+    { slug: "prettybills", title: "PrettyBills case-study", kind: "Case study", date: "2026-11-24", image: "/projects/prettybills/landing.png" },
+    { slug: "tensorlm", title: "TensorLM case-study", kind: "Case study", date: "2026-11-18" },
     { slug: "async_js", title: "Asynchronous JavaScript", kind: "Case study", date: "2023-02-22" },
     { slug: "js_prototypes", title: "Javascript prototype __ptoto", kind: "Case study", date: "2026-05-15" },
     { slug: "rag_systems", title: "RAG Architecture", kind: "Case study", date: "2026-04-02" },

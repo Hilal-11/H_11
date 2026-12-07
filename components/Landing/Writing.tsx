@@ -3,18 +3,25 @@ import Image from 'next/image'
 import { HiOutlineArrowNarrowRight } from 'react-icons/hi'
 import { POSTS, type IPost } from '@/config/GeneralConfigH_11'
 import { CASE_STUDIES } from '@/components/case-studies'
-import { formatPostDate } from '@/lib/utils'
+import { cn, formatPostDate } from '@/lib/utils'
+import { btnSecondary } from '@/lib/button-styles'
+import { BottomFade } from '@/components/MicroComponents/FadeExpand'
+
+// Home shows a preview: 3 posts on phones, 4 on tablets (2 cols), 6 on desktop (3 cols).
+const HOME_LIMIT = 6
+const visibility = (i: number) => cn(i >= 3 && 'hidden md:block', i >= 4 && 'md:hidden lg:block')
 
 /** Home-page grid of every blog and case study — same card style as Certificates, with a cover image. */
 function Writing() {
-  const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date))
+  const all = [...POSTS].sort((a, b) => b.date.localeCompare(a.date))
+  const posts = all.slice(0, HOME_LIMIT)
 
   return (
     <div className='w-full h-auto overflow-hidden pt-10 relative'>
       <div className='border w-full py-2 px-5 flex items-center justify-between gap-4'>
         <h1 className='text-3xl font-bold font-mono text-left'>Blogs &amp; Case Studies</h1>
         <Link
-          href='/products'
+          href='/blogs'
           className='group flex shrink-0 items-center gap-1 font-mono text-sm text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100'
         >
           View all
@@ -22,13 +29,14 @@ function Writing() {
         </Link>
       </div>
 
+      <div className='relative'>
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full h-full'>
-        {posts.map((post) => {
+        {posts.map((post, i) => {
           const description =
             CASE_STUDIES[post.slug]?.subtitle ?? post.description ?? 'Full write-up coming soon.'
 
           return (
-            <Link key={post.slug} href={`/products/${post.slug}`} className='group'>
+            <Link key={post.slug} href={`/blogs/${post.slug}`} className={cn('group', visibility(i))}>
               <div className='flex h-full w-full flex-col border p-2 transition duration-300 hover:bg-neutral-200 dark:hover:bg-neutral-800'>
                 {/* Cover */}
                 <div className='relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900'>
@@ -68,6 +76,19 @@ function Writing() {
             </Link>
           )
         })}
+      </div>
+
+      {all.length > 3 && (
+        <>
+          <BottomFade className='h-48' />
+          <div className='absolute inset-x-0 bottom-6 z-20 flex justify-center'>
+            <Link href='/blogs' className={btnSecondary}>
+              View all {all.length} posts
+              <HiOutlineArrowNarrowRight className='size-4' />
+            </Link>
+          </div>
+        </>
+      )}
       </div>
     </div>
   )

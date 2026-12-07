@@ -14,6 +14,16 @@ import { motion } from 'motion/react';
 import { useMediaQuery } from 'react-responsive'
 import AnnoncementBadge from './HeroBadge';
 
+// Tonal hierarchy — same neutral hue, four steps from strongest to faintest.
+const TONE = {
+  title:   'text-neutral-950 dark:text-white',
+  body:    'text-neutral-700 dark:text-neutral-300',
+  support: 'text-neutral-500 dark:text-neutral-400',
+  detail:  'text-neutral-400 dark:text-neutral-500',
+}
+const iconBox =
+  'flex size-7 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-[13px] text-neutral-400 dark:border-neutral-800 dark:bg-neutral-900/60 dark:text-neutral-500'
+
 function Introduce() {
 
   const {theme} = useTheme()
@@ -29,25 +39,28 @@ function Introduce() {
     <div id="top" className='relative w-full  border-b border-neutral-300 dark:border-neutral-800'>
       <div className='h-auto'>
     
-       <AnnoncementBadge aboutBadge="Currently available for client work & collaborations" link="/custom-work" />
+       <AnnoncementBadge aboutBadge="Currently available for client work & collaborations" link="/contact" />
 
 
         <div className='mt-5 w-full h-full grid grid-cols-1 lg:grid-cols-3 justify-between overflow-hidden'>
           <div className='order-2 lg:order-none col-span-2 w-full py-4 lg:px-6 px-3'>
             <div className=''>
-               <h1 className='font-sans text-4xl font-bold'>HILAL H_11</h1>
-               <p className='pr-5 lg:pr-40 text-xs lg:text-[14px] font-medium font-sans pt-2 text-neutral-500 dark:text-neutral-400'>I’m a Software Engineer and Senior Frontend Developer with a strong focus on building scalable, production-ready web and mobile applications. I specialize in modern frontend technologies, design systems, and performance-driven UI engineering.</p>
-               <p className='pr-5 lg:pr-40 pt-5 text-xs lg:text-[14px] font-medium font-sans font-light text-neutral-500 dark:text-neutral-400'>Currently, I’m open to freelance and remote opportunities where I can collaborate with teams to build meaningful, high-impact products.</p>
+               <h1 className={`font-sans text-4xl font-bold tracking-tight ${TONE.title}`}>HILAL H_11</h1>
+               <p className={`pr-5 lg:pr-40 text-[13px] lg:text-[15px] leading-relaxed font-medium font-sans pt-3 ${TONE.body}`}>I’m a Software Engineer and Senior Frontend Developer with a strong focus on building scalable, production-ready web and mobile applications. I specialize in modern frontend technologies, design systems, and performance-driven UI engineering.</p>
+               <p className={`pr-5 lg:pr-40 pt-4 text-[13px] lg:text-[14px] leading-relaxed font-sans ${TONE.support}`}>Currently, I’m open to freelance and remote opportunities where I can collaborate with teams to build meaningful, high-impact products.</p>
                <div className='mt-4'>
                 <ContainerTextFlip />
                </div>
                <div className='w-full h-full grid grid-cols-1 lg:grid-cols-2 md:grid-cols-2 pt-6'>
-                {INTRODUCE.map(({ option, Icon, link, resume }) => (
+                {INTRODUCE.map(({ option, Icon, link, resume }, index) => {
+                  // Headline role and anything clickable reads as body text; contact details step back.
+                  const prominent = index === 0 || Boolean(link || resume)
+                  return (
                   <div key={option} className='flex py-[5px] items-center'>
-                    <p className="flex items-center justify-left font-sans font-medium text-[14px] gap-4 text-neutral-600 dark:text-neutral-400">
-                      
+                    <p className={`flex items-center justify-left font-sans text-[14px] gap-3 ${prominent ? `font-medium ${TONE.body}` : TONE.support}`}>
+
                       {/* Icon Box */}
-                      <span className='text-sm bg-white dark:bg-black rounded-sm p-[4px] border-2 border-neutral-200 dark:border-neutral-900 flex items-center justify-center text-neutral-800 dark:text-neutral-300'>
+                      <span className={iconBox}>
                         <Icon />
                       </span>
 
@@ -56,7 +69,7 @@ function Introduce() {
                         
                           <a href={`/${resume}`}
                           download
-                          className="group flex items-center gap-1 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors duration-200"
+                          className="group flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors duration-200"
                         >
                           <HighlightAt text={option} />
                         </a>
@@ -67,7 +80,7 @@ function Introduce() {
                           href={link}
                           target={link.startsWith("http") ? "_blank" : undefined}
                           rel={link.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="group flex items-center gap-1 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors duration-200"
+                          className="group flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors duration-200"
                         >
                           <HighlightAt text={option} />
                           <span className="opacity-0 -translate-x-1 group-hover:opacity-60 group-hover:translate-x-0 transition-all duration-200 text-[10px]">
@@ -82,13 +95,14 @@ function Introduce() {
 
                     </p>
                   </div>
-                ))}
+                  )
+                })}
 
                   <div className='mt-[6px] flex gap-2'>
                     {
                       SOCIAL_LINKS.map(({id , social_link , Icon}) => (
-                        <Link href={social_link}key={id} target='_blank' className="flex items-center justify-left font-sans font-medium text-[14px] gap-4 text-neutral-600 dark:text-neutral-400">
-                          <span className='text-sm bg-white dark:bg-black rounded-sm p-[4px] border-2 border-neutral-200 dark:border-neutral-900 flex items-center justify-center text-neutral-800 dark:text-neutral-300'>
+                        <Link href={social_link} key={id} target='_blank' rel='noopener noreferrer' className="group flex items-center">
+                          <span className={`${iconBox} transition-colors group-hover:border-neutral-300 group-hover:text-neutral-900 dark:group-hover:border-neutral-700 dark:group-hover:text-white`}>
                             <Icon />
                           </span>
                         </Link>
@@ -99,15 +113,15 @@ function Introduce() {
 
 
               <div className='mt-[6px] flex flex flex-wrap gap-2 py-[5px] items-start'>
-                    <p className="whitespace-nowrap flex items-center justify-left font-sans font-medium text-[14px] gap-4 text-neutral-600 dark:text-neutral-400">
-                      <span className='text-sm bg-white dark:bg-black rounded-sm p-[4px] border-2 border-neutral-200 dark:border-neutral-900 flex items-center justify-center text-neutral-800 dark:text-neutral-300'>
+                    <p className={`whitespace-nowrap flex items-center justify-left font-sans font-medium text-[14px] gap-3 ${TONE.body}`}>
+                      <span className={iconBox}>
                         <MdStars />
                       </span>
                       {techRoles.option}
                     </p>
                     <div className='w-full flex flex-wrap gap-1 '>
                       {techRoles.techRoles.map((techRole , index) => (
-                        <span key={index} className='text-[12px] bg-white dark:bg-black rounded-sm px-2 py-[2px] border-2 border-neutral-200 dark:border-neutral-900 flex items-center justify-center text-neutral-800 dark:text-neutral-300 font-sans'>{techRole}</span>
+                        <span key={index} className={`text-[12px] rounded-md px-2 py-[3px] border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900/60 flex items-center justify-center font-sans ${TONE.support}`}>{techRole}</span>
                       ))}
                     </div>
               </div>

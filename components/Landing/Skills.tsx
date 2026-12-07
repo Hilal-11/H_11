@@ -9,8 +9,10 @@ import {
 } from "@/components/ui/tooltip"
 import { HiOutlineViewList, HiOutlineViewGrid } from "react-icons/hi"
 import { cn } from '@/lib/utils'
+import { FadeExpand } from '../MicroComponents/FadeExpand'
 
 type ViewMode = "list" | "grid"
+
 
 function Skills() {
   const [view, setView] = useState<ViewMode>("list")
@@ -20,9 +22,12 @@ function Skills() {
 
       {/* ── Header ── */}
       <div className='w-full py-4 px-5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-4'>
-        <h1 className='text-2xl lg:text-3xl font-bold font-mono text-left text-neutral-800 dark:text-neutral-200'>
-          Tech Stack I work with
-        </h1>
+        <div>
+          <h1 className='text-2xl lg:text-3xl font-bold font-mono text-left text-neutral-800 dark:text-neutral-200'>
+            Tech Stack I work with
+          </h1>
+          <p className='mt-0.5 font-mono text-xs text-neutral-400'>{TECH_STACK.length} tools and technologies</p>
+        </div>
 
         <div className='flex items-center gap-1 rounded-lg border border-neutral-200 dark:border-neutral-800 p-1 bg-neutral-50 dark:bg-neutral-900 shrink-0'>
           <button
@@ -55,6 +60,7 @@ function Skills() {
       {/* ── Body ── */}
       <div className='relative px-5 py-6'>
         <DotPattern className="opacity-40 dark:opacity-20" />
+        <FadeExpand collapsedClassName="max-h-[360px]" moreLabel={`Show all ${TECH_STACK.length}`}>
 
         {/* ── LIST VIEW: pill with icon + name ── */}
         {view === "list" && (
@@ -114,6 +120,7 @@ function Skills() {
             })}
           </div>
         )}
+        </FadeExpand>
       </div>
     </div>
   )

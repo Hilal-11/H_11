@@ -5,7 +5,6 @@ import { StripedPattern } from '@/components/magicui/striped-pattern'
 import { NoiseTexture } from '@/components/ui/noise-texture'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import CTA from "@/components/Landing/CTA"
 import AnnoncementBadge from "@/components/Landing/HeroBadge"
 import { PiTerminalFill } from 'react-icons/pi'
 import { motion } from "motion/react"
@@ -202,14 +201,6 @@ function Page() {
                     <span className='block'>Lets Build with Lokalhost.io</span>
                     </motion.button>
             </Link>
-
-      {/* CTA */}
-      <div className="mt-10 w-full h-[40px] relative border-b border-t border-neutral-300 dark:border-neutral-800">
-        <StripedPattern/>
-        </div>
-      <div>
-        <CTA />
-      </div>
 
       {/* Footer */}
     </div>

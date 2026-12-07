@@ -55,8 +55,8 @@ export const FAQ_B = () => {
 
 export const FAQ = () => {
     return (
-        <div className='w-full h-full lg:pt-10 pb-10 px-2 lg:px-8'>
-            <div className='w-full mx-auto flex flex-col items-center justify-center pt-16 lg:pb-10'>
+        <div className='w-full h-full lg:pt-10 pb-12 px-2 lg:px-8'>
+            <div className='w-full mx-auto flex flex-col items-center justify-center pt-16 lg:pb-6'>
                 <h1 className='text-center font-mono font-bold text-3xl lg:text-4xl text-neutral-800 dark:text-neutral-200'>Ask me anything.</h1>
             </div>
             <div className='grid md:grid-cols-2 lg:grid-cols-2 grid-cols-1 pt-10 px-6 gap-6 lg:gap-16'>

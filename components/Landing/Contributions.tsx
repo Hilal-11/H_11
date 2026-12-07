@@ -1,5 +1,6 @@
 "use client"
-import { useState, useMemo, useRef, useCallback, useEffect } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
 import { CONTRIBUTIONS_GITHUB } from '../../config/GeneralConfigH_11'
 import {
@@ -9,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Pattern } from '@/components/magicui/pixel-pattern'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Contribution = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
@@ -18,15 +20,17 @@ type TooltipState  = { visible: boolean; x: number; y: number; contribution: Con
 const MONTH_LABELS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 const BLOCK = 12
 const GAP   = 3
+const DAY_OFFSET = 28
 const GITHUB_URL = 'https://github.com/Hilal-11'
 const GITHUB_USERNAME = 'Hilal-11'
 
+// Monochrome scale that follows the theme: darker = more in light mode, brighter = more in dark mode.
 const LEVEL_COLORS: Record<number, string> = {
-  0: 'bg-neutral-100   dark:bg-neutral-800/70',
-  1: 'bg-emerald-200   dark:bg-emerald-950',
-  2: 'bg-emerald-400   dark:bg-emerald-700',
-  3: 'bg-emerald-500   dark:bg-emerald-500',
-  4: 'bg-emerald-600   dark:bg-emerald-300',
+  0: 'bg-neutral-200/70 dark:bg-neutral-800/60',
+  1: 'bg-neutral-300    dark:bg-neutral-700',
+  2: 'bg-neutral-400    dark:bg-neutral-500',
+  3: 'bg-neutral-600    dark:bg-neutral-300',
+  4: 'bg-neutral-900    dark:bg-neutral-50',
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -46,28 +50,26 @@ function prettyDate(dateStr: string) {
   })
 }
 
-function calcStats(data: Contribution[]) {
-  const total      = data.reduce((s, c) => s + c.count, 0)
-  const activeDays = data.filter(c => c.count > 0).length
-  let maxStreak = 0, run = 0, curStreak = 0
-  for (const c of data) { c.count > 0 ? (run++, maxStreak = Math.max(maxStreak, run)) : (run = 0) }
-  for (let i = data.length - 1; i >= 0; i--) { if (data[i].count > 0) curStreak++; else break }
-  return { total, activeDays, maxStreak, curStreak }
+function calcTotal(data: Contribution[]) {
+  // The API returns the whole calendar year, including future days — ignore those.
+  const today = new Date().toISOString().slice(0, 10)
+  return data.reduce((sum, c) => (c.date <= today ? sum + c.count : sum), 0)
 }
 
 // ─── Tooltip ─────────────────────────────────────────────────────────────────
+// Rendered into <body> with fixed positioning so the graph's scroll container can't clip it.
 function Tooltip({ state }: { state: TooltipState }) {
-  if (!state.visible || !state.contribution) return null
+  if (!state.visible || !state.contribution || typeof document === 'undefined') return null
   const { count, date } = state.contribution
-  return (
+  return createPortal(
     <div
-      className="pointer-events-none absolute z-50"
+      className="pointer-events-none fixed z-[100]"
       style={{ left: state.x, top: state.y - 10, transform: 'translate(-50%, -100%)' }}
     >
       <div className="relative flex flex-col items-center">
         <div className="rounded-lg bg-neutral-950 dark:bg-white px-3 py-2 shadow-xl ring-1 ring-neutral-800 dark:ring-neutral-200">
           <p className="whitespace-nowrap text-[11px] font-semibold leading-none text-white dark:text-neutral-900 tracking-tight">
-            <span className="text-emerald-400 dark:text-emerald-600">{count}</span>
+            <span className="font-bold">{count}</span>
             {' '}contribution{count !== 1 ? 's' : ''}
           </p>
           <p className="mt-1 whitespace-nowrap text-[10px] text-neutral-400 dark:text-neutral-500">
@@ -76,21 +78,8 @@ function Tooltip({ state }: { state: TooltipState }) {
         </div>
         <div className="h-0 w-0 border-x-[5px] border-t-[5px] border-x-transparent border-t-neutral-950 dark:border-t-white" />
       </div>
-    </div>
-  )
-}
-
-// ─── Stat Card ────────────────────────────────────────────────────────────────
-function StatCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className='flex flex-col gap-0.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/50 px-3.5 py-2.5'>
-      <span className='font-sans text-lg font-bold leading-none tracking-tight text-neutral-900 dark:text-neutral-100'>
-        {value}
-      </span>
-      <span className='font-sans text-[10px] font-medium tracking-wide text-neutral-400 dark:text-neutral-500'>
-        {label}
-      </span>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -118,9 +107,8 @@ export function GithubContributions() {
 
   const [year, setYear] = useState<string>(years[0] ?? String(new Date().getFullYear()))
   const [tooltip, setTooltip] = useState<TooltipState>({ visible: false, x: 0, y: 0, contribution: null })
-  const wrapRef = useRef<HTMLDivElement>(null)
-  const username = 'Hilal-11'
 
+  // Fetch once — the API returns every year, so switching years is purely client-side.
   useEffect(() => {
     async function fetchContributions() {
       setLoading(true)
@@ -128,7 +116,7 @@ export function GithubContributions() {
 
       try {
         const response = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${username}`
+          `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`
         )
 
         if (!response.ok) throw new Error('API failed')
@@ -151,11 +139,11 @@ export function GithubContributions() {
     }
 
     fetchContributions()
-  }, [year])
+  }, [])
 
   const filtered = useMemo(() => allContributions.filter(c => c.date.startsWith(year)), [allContributions, year])
   const weeks    = useMemo(() => buildWeeks(filtered), [filtered])
-  const stats    = useMemo(() => calcStats(filtered), [filtered])
+  const total    = useMemo(() => calcTotal(filtered), [filtered])
 
   const monthLabels = useMemo(() => {
     const labels: { text: string; col: number }[] = []
@@ -171,41 +159,69 @@ export function GithubContributions() {
   }, [weeks])
 
   const onEnter = useCallback((e: React.MouseEvent<HTMLDivElement>, c: Contribution) => {
-    const el  = e.currentTarget.getBoundingClientRect()
-    const box = wrapRef.current?.getBoundingClientRect()
-    if (!box) return
-    setTooltip({ visible: true, x: el.left - box.left + el.width / 2, y: el.top - box.top, contribution: c })
+    const el = e.currentTarget.getBoundingClientRect()
+    setTooltip({ visible: true, x: el.left + el.width / 2, y: el.top, contribution: c })
   }, [])
   const onLeave = useCallback(() => setTooltip(t => ({ ...t, visible: false })), [])
 
-  const DAY_OFFSET = 28
+  // Viewport coordinates go stale when anything scrolls — hide instead of drifting.
+  useEffect(() => {
+    if (!tooltip.visible) return
+    window.addEventListener('scroll', onLeave, { capture: true, passive: true })
+    return () => window.removeEventListener('scroll', onLeave, { capture: true })
+  }, [tooltip.visible, onLeave])
+
 
   return (
-    <section className="w-full p-6 font-mono">
+    <section className="relative w-full overflow-hidden px-3 py-5 sm:p-6 font-mono">
+      {/* Same pixel field as the SloplessUI docs header; clears behind the graph */}
+      <Pattern
+        variant="pixels"
+        glow
+        className="text-neutral-950 dark:text-white [mask-image:radial-gradient(ellipse_42%_70%_at_50%_58%,transparent_30%,#000_100%)]"
+      />
+      <div className="relative z-10">
 
       {/* ── Header ── */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-base font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+      {/* Title left, controls right — on one row at every width; controls shrink on phones */}
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="truncate text-sm font-bold tracking-tight text-neutral-900 sm:text-base dark:text-neutral-100">
             Contribution Activity
           </h2>
-          <p className="mt-0.5 text-xs text-neutral-400 dark:text-neutral-500">
-            {stats.total.toLocaleString()} contributions · {year}
+          <p className="mt-0.5 truncate text-[11px] text-neutral-500 sm:text-xs">
+            {total.toLocaleString()} contributions in {year}
             {usingFallback && (
               <span className="ml-2 text-neutral-400 dark:text-neutral-600">(cached)</span>
             )}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              'group inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-[11px] font-semibold transition-colors sm:h-8 sm:rounded-lg sm:px-2.5 sm:text-xs',
+              'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900',
+              'dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100',
+            )}
+          >
+            <GitHubIcon className="size-3.5" />
+            <span className="hidden min-[400px]:inline">@{GITHUB_USERNAME}</span>
+            <span className="sr-only min-[400px]:hidden">GitHub profile</span>
+          </a>
 
-          {/* Year select — shadcn */}
           <Select value={year} onValueChange={setYear} disabled={loading}>
             <SelectTrigger
+              size="sm"
+              aria-label="Select year"
               className={cn(
-                'h-6 w-[92px] rounded-lg text-xs font-semibold',
+                'w-[74px] gap-1 rounded-md px-2 text-[11px] font-semibold data-[size=sm]:h-7',
+                'sm:w-[92px] sm:rounded-lg sm:px-3 sm:text-xs sm:data-[size=sm]:h-8',
                 'border-neutral-200 bg-white text-neutral-700',
-                'dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200',
+                'dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200',
               )}
             >
               <SelectValue placeholder="Year" />
@@ -221,13 +237,13 @@ export function GithubContributions() {
         </div>
       </div>
 
-     
       {/* ── Graph — centered ── */}
-      <div className="w-full flex justify-center">
-        <div ref={wrapRef} className="relative w-fit overflow-x-auto pb-1">
+      {/* Full-size cells; on phones the graph runs edge to edge and scrolls sideways */}
+      <div className="-mx-3 flex justify-center sm:mx-0">
+        <div className="relative w-fit max-w-full overflow-x-auto bg-neutral-50 px-3 py-3 scrollbar-hide sm:rounded-lg dark:bg-neutral-950">
 
           {loading && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-white dark:bg-neutral-950 backdrop-blur-sm rounded-lg">
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-neutral-50/80 dark:bg-neutral-950/80 backdrop-blur-sm rounded-lg">
               <div className="animate-spin rounded-full h-8 w-8 border-2 border-neutral-300 border-t-neutral-800 dark:border-neutral-700 dark:border-t-neutral-400" />
             </div>
           )}
@@ -239,7 +255,7 @@ export function GithubContributions() {
               return (
                 <div
                   key={wi}
-                  className="shrink-0 text-[9px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500"
+                  className="shrink-0 overflow-visible whitespace-nowrap text-[9px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500"
                   style={{ width: BLOCK + GAP }}
                 >
                   {lbl ? lbl.text : ''}
@@ -274,7 +290,7 @@ export function GithubContributions() {
                       className={cn(
                         'shrink-0 transition-all duration-100',
                         day
-                          ? cn(LEVEL_COLORS[day.level], day.count > 0 && 'cursor-pointer hover:ring-2 hover:ring-emerald-400/60 hover:ring-offset-1 dark:hover:ring-emerald-400/40')
+                          ? cn(LEVEL_COLORS[day.level], day.count > 0 && 'cursor-pointer hover:ring-1 hover:ring-neutral-900 hover:ring-offset-1 hover:ring-offset-neutral-50 dark:hover:ring-neutral-100 dark:hover:ring-offset-neutral-950')
                           : 'bg-transparent',
                       )}
                       onMouseEnter={day ? e => onEnter(e, day) : undefined}
@@ -292,11 +308,12 @@ export function GithubContributions() {
 
       {/* ── Legend ── */}
       <div className="mt-4 flex items-center justify-center gap-1.5">
-        <span className="text-[10px] text-neutral-400">Less</span>
+        <span className="text-[10px] text-neutral-500">Less</span>
         {[0, 1, 2, 3, 4].map(l => (
           <div key={l} style={{ width: 10, height: 10, borderRadius: 2 }} className={LEVEL_COLORS[l]} />
         ))}
-        <span className="text-[10px] text-neutral-400">More</span>
+        <span className="text-[10px] text-neutral-500">More</span>
+      </div>
       </div>
     </section>
   )
