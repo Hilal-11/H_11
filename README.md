@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hilal_11
 
-## Getting Started
+**A home for the products I build, the case studies behind them, and the components and templates I share.**
 
-First, run the development server:
+[Live site](https://hila-11.com) · [Products](https://hila-11.com/products) · [Blogs & case studies](https://hila-11.com/blogs)
+
+<!-- Screenshot: add a picture of the home page here, for example
+<img src="public/screenshot-home.png" alt="Hilal_11 home page" width="100%" />
+-->
+
+---
+
+## What's inside
+
+| Page | What it shows |
+|---|---|
+| `/` | Intro, projects, experience, skills, components, templates, certificates, writing and FAQ |
+| `/products` | Every product I've built: Lokalhost.io, PrettyBills, SloplessUI, Snaplnk and TensorLM |
+| `/blogs` | Case studies of those products, and posts on what I learned building them |
+| `/blogs/[slug]` | One case study or post, generated statically |
+| `/components` | UI components with previews and CLI install steps |
+| `/templates` | Landing pages, SaaS starters and portfolio themes, plus a custom work FAQ |
+| `/contact` | Ways to reach me |
+| `/lolab-valley` | A small page about the Lolab Valley in Kashmir |
+
+Two API routes:
+
+- `POST /api/feedback` saves a feedback message to MongoDB.
+- `GET /api/fetch-contributions?year=2026` returns my GitHub contribution calendar for a year, cached for an hour.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com), Radix UI, shadcn-style components, Magic UI patterns
+- [Motion](https://motion.dev) for animation, next-themes for light and dark mode
+- MongoDB with Mongoose for feedback
+- Hosted on [Vercel](https://vercel.com)
+
+## Run it locally
+
+You need **Node.js 20+**.
+
+```bash
+git clone https://github.com/Hilal-11/H_11.git
+```
+
+```bash
+cd H_11 && npm install
+```
+
+Create `.env.local` in the project root. Only the feedback form needs it:
+
+```bash
+MONGODB_URI=your-mongodb-connection-string
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```text
+app/                  pages (home, products, blogs, components, templates, contact)
+  api/feedback/       saves feedback to MongoDB
+  api/fetch-contributions/  GitHub contribution data
+components/
+  Landing/            home page sections (intro, projects, experience, skills…)
+  case-studies/       one case study per product
+  Products/           the products catalog
+  ui/, magicui/       shared UI pieces
+config/               site content: posts, experience, footer links
+lib/                  database connection, Mongoose models, helpers
+public/               images, case study screenshots, CV
+```
 
-To learn more about Next.js, take a look at the following resources:
+Most of the text on the site lives in [`config/GeneralConfigH_11.tsx`](config/GeneralConfigH_11.tsx). To add a blog post or case study, add an entry to `POSTS` there; its `slug` becomes the `/blogs/[slug]` address.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Connect
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[GitHub](https://github.com/Hilal-11) · [X](https://x.com/Hilal3884871845) · [Instagram](https://instagram.com/hilal_11_n) · [LinkedIn](https://www.linkedin.com/in/hilal-ab5466347/)
